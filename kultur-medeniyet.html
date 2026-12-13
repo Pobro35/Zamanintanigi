@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kültür ve Medeniyet | Zamanın Tanığı</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #fdfbf7;
+            --bg-card: #ffffff;
+            --navy: #0f172a;
+            --royal-blue: #1d4ed8;
+            --gold: #f59e0b;
+            --amber: #d97706;
+            --amber-dark: #b45309;
+            --crimson: #dc2626;
+            --emerald: #059669;
+            --indigo: #4338ca;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --border: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.65;
+        }
+
+        header {
+            background: linear-gradient(90deg, #0f172a 0%, #1e293b 55%, #172554 100%);
+            color: #fff;
+            border-bottom: 4px solid var(--gold);
+            position: relative;
+            z-index: 100;
+        }
+
+        .top-bar {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 1.15rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .brand-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            letter-spacing: 1.5px;
+            line-height: 1.1;
+            color: #fef3c7;
+        }
+
+        .brand-text span {
+            font-size: 0.8rem;
+            color: #fde68a;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid var(--gold);
+            color: #fef3c7;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        nav {
+            background-color: #090e1a;
+        }
+
+        .nav-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item > a {
+            display: block;
+            padding: 0.9rem 1.05rem;
+            color: #f1f5f9;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.22s ease;
+        }
+
+        .nav-item > a:hover,
+        .nav-item > a.active {
+            color: #fbbf24;
+            border-bottom-color: var(--gold);
+            background-color: rgba(245, 158, 11, 0.08);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 315px;
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-top: 3px solid var(--gold);
+            border-radius: 0 0 10px 10px;
+            list-style: none;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+            z-index: 200;
+            padding: 6px 0;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 0.68rem 1.15rem;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-menu li a:hover,
+        .dropdown-menu li a.sub-active {
+            background-color: rgba(245, 158, 11, 0.16);
+            color: #fbbf24;
+            padding-left: 1.4rem;
+        }
+
+        @media (min-width: 961px) {
+            .nav-item.has-dropdown:hover .dropdown-menu {
+                display: block;
+            }
+        }
+
+        .culture-banner {
+            background: linear-gradient(120deg, #0f172a 0%, #065f46 55%, #047857 100%);
+            color: #fff;
+            padding: 2.8rem 1.5rem;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .culture-banner-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: #a7f3d0;
+            margin-bottom: 0.7rem;
+        }
+
+        .breadcrumb a {
+            color: #fef3c7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .culture-banner h2 {
+            font-family: 'Lora', serif;
+            font-size: 2.2rem;
+            color: #fef3c7;
+            margin-bottom: 0.65rem;
+        }
+
+        .culture-banner p {
+            max-width: 780px;
+            color: #f8fafc;
+            font-size: 1.02rem;
+        }
+
+        .culture-jump-bar {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 0.9rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .culture-jump-list {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .culture-jump-list a {
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--navy);
+            background-color: #d1fae5;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #6ee7b7;
+            transition: all 0.2s ease;
+        }
+
+        .culture-jump-list a:hover {
+            background: linear-gradient(90deg, var(--amber), var(--gold));
+            color: #0f172a;
+            border-color: var(--amber-dark);
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .era-section {
+            margin-bottom: 3.4rem;
+            padding-top: 0.6rem;
+            scroll-margin-top: 72px;
+        }
+
+        .era-header {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-left: 6px solid var(--emerald);
+            border-radius: 12px;
+            padding: 1.35rem 1.5rem;
+            margin-bottom: 1.4rem;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .era-section.era-amber .era-header { border-left-color: var(--amber); }
+        .era-section.era-blue .era-header { border-left-color: var(--royal-blue); }
+        .era-section.era-indigo .era-header { border-left-color: var(--indigo); }
+        .era-section.era-crimson .era-header { border-left-color: var(--crimson); }
+
+        .era-header h3 {
+            font-family: 'Lora', serif;
+            font-size: 1.48rem;
+            color: var(--navy);
+            margin-bottom: 0.35rem;
+        }
+
+        .era-header p {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .era-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .era-tags span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #065f46;
+            background-color: #d1fae5;
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        .era-section.era-amber .era-tags span { color: #92400e; background-color: #fef3c7; }
+        .era-section.era-blue .era-tags span { color: #1e3a8a; background-color: #dbeafe; }
+        .era-section.era-indigo .era-tags span { color: #3730a3; background-color: #e0e7ff; }
+        .era-section.era-crimson .era-tags span { color: #991b1b; background-color: #fee2e2; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.4rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--emerald);
+            border-radius: 12px;
+            padding: 1.45rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .era-section.era-amber .card { border-top-color: var(--amber); }
+        .era-section.era-blue .card { border-top-color: var(--royal-blue); }
+        .era-section.era-indigo .card { border-top-color: var(--indigo); }
+        .era-section.era-crimson .card { border-top-color: var(--crimson); }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
+        }
+
+        .card-meta {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--emerald);
+            margin-bottom: 0.5rem;
+        }
+
+        .era-section.era-amber .card-meta { color: var(--amber-dark); }
+        .era-section.era-blue .card-meta { color: var(--royal-blue); }
+        .era-section.era-indigo .card-meta { color: var(--indigo); }
+        .era-section.era-crimson .card-meta { color: var(--crimson); }
+
+        .card h4 {
+            font-family: 'Lora', serif;
+            font-size: 1.2rem;
+            color: var(--navy);
+            margin-bottom: 0.6rem;
+        }
+
+        .card p {
+            font-size: 0.91rem;
+            color: var(--text-muted);
+            margin-bottom: 1.15rem;
+        }
+
+        .card a {
+            color: var(--amber-dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.89rem;
+        }
+
+        footer {
+            background: linear-gradient(90deg, #090e1a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+            border-top: 3px solid var(--gold);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 960px) {
+            .menu-toggle { display: block; }
+            .nav-links { display: none; flex-direction: column; align-items: stretch; padding: 0.6rem 0; }
+            .nav-links.show { display: flex; }
+            .nav-item > a { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: none;
+                border-left: 3px solid var(--gold);
+                border-radius: 0;
+                background-color: #131c31;
+                padding-left: 0.5rem;
+            }
+            .nav-item.open .dropdown-menu { display: block; }
+            .culture-banner h2 { font-size: 1.75rem; }
+            .culture-jump-bar { position: static; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-bar">
+            <a href="index.html" class="brand">
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="22" stroke="#f59e0b" stroke-width="2.2"/>
+                    <path d="M16 13H32M16 35H32" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M18 13C18 19 24 21 24 24C24 27 18 29 18 35" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M30 13C30 19 24 21 24 24C24 27 30 29 30 35" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="24" cy="31" r="1.6" fill="#f59e0b"/>
+                </svg>
+                <div class="brand-text">
+                    <h1>ZAMANIN TANIĞI</h1>
+                    <span>Tarihin Sessiz İzleri Yeniden Konuşuyor</span>
+                </div>
+            </a>
+
+            <button class="menu-toggle" onclick="toggleMenu()">☰ Menü</button>
+        </div>
+
+        <nav>
+            <div class="nav-container">
+                <ul class="nav-links" id="navLinks">
+                    <li class="nav-item has-dropdown">
+                        <a href="osmanli-tarihi.html" onclick="toggleDropdown(event, this)">Osmanlı Tarihi ▾</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="osmanli-tarihi.html#kurulus-ve-yukselis">Kuruluş ve Yükseliş</a></li>
+                            <li><a href="osmanli-tarihi.html#devlet-ve-teskilat">Devlet ve Teşkilat</a></li>
+                            <li><a href="osmanli-tarihi.html#diplomasi-ve-donusum">Diplomasi ve Dönüşüm</a></li>
+                            <li><a href="osmanli-tarihi.html#islahat-ve-mesrutiyet">Islahat ve Meşrutiyet</a></li>
+                            <li><a href="osmanli-tarihi.html#sehir-ve-toplumsal-hayat">Şehir ve Toplumsal Hayat</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="cumhuriyet-tarihi.html" onclick="toggleDropdown(event, this)">Cumhuriyet Tarihi ▾</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="istiklal-ve-kurulus-yillari.html">İstiklal ve Kuruluş Yılları</a></li>
+                            <li><a href="devrimler-ve-tek-parti-yillari.html">Devrimler ve Tek Parti Yılları</a></li>
+                            <li><a href="cok-partili-hayata-gecis.html">Çok Partili Hayata Geçiş</a></li>
+                            <li><a href="siyasi-kirilmalar-ve-anayasal-donusumler.html">Siyasi Kırılmalar ve Anayasal Dönüşümler</a></li>
+                            <li><a href="kuresellesme-ve-yakin-hafiza.html">Küreselleşme ve Yakın Hafıza</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="dunya-tarihi.html" onclick="toggleDropdown(event, this)">Dünya Tarihi ▾</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="dunya-tarihi.html#ilk-cag-medeniyetler">İlk Çağ ve Kadim Medeniyetler</a></li>
+                            <li><a href="dunya-tarihi.html#orta-cag-ipek-yolu">Orta Çağ, İslam Dünyası ve İpek Yolu</a></li>
+                            <li><a href="dunya-tarihi.html#ronesans-kesifler">Rönesans, Keşifler ve Erken Modern Çağ</a></li>
+                            <li><a href="dunya-tarihi.html#sanayi-savaslar">Sanayi Devrimi, İmparatorluklar ve Dünya Savaşları</a></li>
+                            <li><a href="dunya-tarihi.html#soguk-savas-yeni-duzen">Soğuk Savaş, Dekolonizasyon ve Yeni Dünya Düzeni</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="kultur-medeniyet.html" class="active" onclick="toggleDropdown(event, this)">Kültür ve Medeniyet ▾</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#mimari-ve-sehir" class="sub-active">Mimari ve Şehir</a></li>
+                            <li><a href="#vakif-ve-sosyal-hayat">Vakıf ve Sosyal Hayat</a></li>
+                            <li><a href="#bilim-sanat-ve-edebiyat">Bilim, Sanat ve Edebiyat</a></li>
+                            <li><a href="#gelenek-ve-hafiza">Gelenek ve Hafıza</a></li>
+                            <li><a href="#zanaat-ve-gundelik-hayat">Zanaat ve Gündelik Hayat</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="culture-banner">
+        <div class="culture-banner-inner">
+            <div class="breadcrumb">
+                <a href="index.html">Anasayfa</a> / <span>Kültür ve Medeniyet</span>
+            </div>
+            <h2>Kültür ve Medeniyet</h2>
+            <p>Tarihi konutlardan külliyelere, vakıf geleneğinden el sanatlarına, sözlü anlatılardan gündelik yaşam alışkanlıklarına uzanan ortak medeniyet mirası.</p>
+        </div>
+    </section>
+
+    <div class="culture-jump-bar">
+        <div class="culture-jump-list">
+            <a href="#mimari-ve-sehir">1. Mimari ve Şehir</a>
+            <a href="#vakif-ve-sosyal-hayat">2. Vakıf ve Sosyal Hayat</a>
+            <a href="#bilim-sanat-ve-edebiyat">3. Bilim, Sanat ve Edebiyat</a>
+            <a href="#gelenek-ve-hafiza">4. Gelenek ve Hafıza</a>
+            <a href="#zanaat-ve-gundelik-hayat">5. Zanaat ve Gündelik Hayat</a>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="era-section" id="mimari-ve-sehir">
+            <div class="era-header">
+                <h3>1. Mimari ve Şehir</h3>
+                <p>Tarihi çarşılar, konak ve ev mimarisi, çeşmeler, meydanlar ve iklim ile topografyayla uyumlu kentsel yerleşim dokusu.</p>
+                <div class="era-tags">
+                    <span>Tarihi Konutlar</span>
+                    <span>Çarşı ve Meydan</span>
+                    <span>Su Mimarisi</span>
+                    <span>Kent Dokusu</span>
+                </div>
+            </div>
+            <div class="grid">
+                <article class="card">
+                    <div>
+                        <div class="card-meta">Mimari • Yerleşim Belleği</div>
+                        <h4>Ahşap, Taş ve Toprak: Anadolu Kent Evlerinin Dili</h4>
+                        <p>Avlu düzeni, çıkmalar ve yerel malzeme seçiminin aile hayatı ve mahalle komşuluğuyla kurduğu ilişki.</p>
+                    </div>
+                    <a href="makale-sablonu.html">Yazıyı Oku →</a>
+                </article>
+                <article class="card">
+                    <div>
+                        <div class="card-meta">Şehir • Kamusal Alan</div>
+                        <h4>Çeşmeler, Hanlar ve Yol Üstü Mimari Yapılar</h4>
+                        <p>Şehir içinde ve kervan güzergahlarında kamusal hizmeti görünür kılan taş işçiliği ve mekan kurgusu.</p>
+                    </div>
+                    <a href="makale-sablonu.html">Yazıyı Oku →</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="era-section era-amber" id="vakif-ve-sosyal-hayat">
+            <div class="era-header">
+                <h3>2. Vakıf ve Sosyal Hayat</h3>
+                <p>Eğitimden sağlık ve iaşeye kadar pek çok toplumsal ihtiyacı kurumsallaştıran vakıf düzeni, dayanışma ağları ve sivil yaşam.</p>
+                <div class="era-tags">
+                    <span>Vakıf Geleneği</span>
+                    <span>Dayanışma ve İmece</span>
+                    <span>İmarethaneler</span>
+                    <span>Toplumsal Düzen</span>
+                </div>
+            </div>
+            <div class="grid">
+                <article class="card">
+                    <div>
+                        <div class="card-meta">Vakıf • Kurumsal Süreklilik</div>
+                        <h4>Vakfiyelerde Saklı Toplumsal Dayanışma Modeli</h4>
+                        <p>Bir vakfın gelir-gider dengesi, bakım kuralları ve kuşaklar boyu süren sosyal sorumluluk anlayışı.</p>
+                    </div>
+                    <a href="makale-sablonu.html">Yazıyı Oku →</a>
+                </article>
+                <article class="card">
+                    <div>
+                        <div class="card-meta">Sosyal Hayat • Mahalle Kültürü</div>
+                        <h4>Mahalle İçi Yardımlaşma ve Ortak Sorumluluk</h4>
+                        <p>Kriz dönemlerinde ve gündelik hayatta komşuluk hukukunun toplumsal dengeyi nasıl koruduğu.</p>
+                    </div>
+                    <a href="makale-sablonu.html">Yazıyı Oku →</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="era-section era-blue" id="bilim-sanat-ve-edebiyat">
+            <div class="era-header">
+                <h3>3. Bilim, Sanat ve Edebiyat</h3>
+                <p>Hat, tezhip, ebru, musiki ve el yazması geleneğinden edebiyat, tarih yazımı ve bilimsel merakın kuşaklar arası yolculuğuna.</p>
+                <div class="era-tags">
+                    <span>Hat ve Tezhip</span>
+                    <span>Musiki ve Söz</span>
+                    <span>Yazma Eserler</span>
+                    <span>Düşünce Mirası</span>
+                </div>
+            </div>
+            <div class="grid">
+                <article class="card">
+                    <div>
+                        <div class="card-meta">Sanat • Estetik ve Sabır</div>
+                        <h4>Usta-Çırak Halkasında Geleneksel Sanatların Aktarımı</h4>
+                        <p>Kağıt, boya, kamış ve ritmin bir araya geldiği atölye disiplininin estetik hafızaya katkısı.</p>
+                    </div>
+                    <a href="makale-sablonu.html">Yazıyı Oku →</a>
+                </article>
+                <article class="card">
+                    <div>
+                        <div class="card-meta">Edebiyat ve Hafıza • Anlatı</div>
+                        <h4>Menkıbelerden Hatıratlara: Geçmişi Anlatma Biçimleri</h4>
+                        <p>Farklı dönemlerde insanların yaşadıkları olayları ve değerleri kaleme alış biçimindeki değişimler.</p>
+                    </div>
+                    <a href="makale-sablonu.html">Yazıyı Oku →</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="era-section era-indigo" id="gelenek-ve-hafiza">
+            <div class="era-header">
+                <h3>4. Gelenek ve Hafıza</h3>
+                <p>Yerel adetler, mevsimlik kutlamalar, halk takvimleri, sözlü tarih anlatıları ve kuşaktan kuşağa aktarılan ortak bellek.</p>
+                <div class="era-tags">
+                    <span>Sözlü Tarih</span>
+                    <span>Yerel Hafıza</span>
+                    <span>Mevsimlik Takvim</span>
+                    <span>Kuşaklar Arası Aktarım</span>
+                </div>
+            </div>
+            <div class="grid">
+                <article class="card">
+                    <div>
+                        <div class="card-meta">Hafıza • Sözlü Kaynaklar</div>
+                        <h4>Büyüklerin Anlatılarında Yerel Tarih ve Mekân</h4>
+                        <p>Resmi kayıtların ötesinde, yaşlıların hatıralarında yaşayan kaybolmuş mekanlar ve dönüm noktaları.</p>
+                    </div>
+                    <a href="makale-sablonu.html">Yazıyı Oku →</a>
+                </article>
+                <article class="card">
+                    <div>
+                        <div class="card-meta">Gelenek • Zaman Algısı</div>
+                        <h4>Halk Takvimleri ve Mevsim Dönümlerinin Kültürel Karşılığı</h4>
+                        <p>Tarım, göç ve gündelik işlerin doğa döngüsüyle hizalanan geleneksel zaman ölçütleri.</p>
+                    </div>
+                    <a href="makale-sablonu.html">Yazıyı Oku →</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="era-section era-crimson" id="zanaat-ve-gundelik-hayat">
+            <div class="era-header">
+                <h3>5. Zanaat ve Gündelik Hayat</h3>
+                <p>Dokumacılık, bakırcılık, ahşap oymacılığı ve mutfak kültürü gibi gündelik yaşamı biçimlendiren ustalıklı üretim alanları.</p>
+                <div class="era-tags">
+                    <span>Dokuma ve Kumaş</span>
+                    <span>Bakır ve Ahşap</span>
+                    <span>Mutfak Kültürü</span>
+                    <span>Ustalık Geleneği</span>
+                </div>
+            </div>
+            <div class="grid">
+                <article class="card">
+                    <div>
+                        <div class="card-meta">Zanaat • Üretim ve Motif</div>
+                        <h4>Motiflerin Ardındaki Anlam: Dokuma ve İşleme Kültürü</h4>
+                        <p>Renklerin, desenlerin ve yerel isimlendirmelerin bölgesel kimliği nasıl görünür kıldığı.</p>
+                    </div>
+                    <a href="makale-sablonu.html">Yazıyı Oku →</a>
+                </article>
+                <article class="card">
+                    <div>
+                        <div class="card-meta">Gündelik Hayat • Mutfak ve Sofra</div>
+                        <h4>Mevsimsel Sofralar, Kış Hazırlıkları ve Sofra Adabı</h4>
+                        <p>Yerel ürünlerin saklanma yöntemlerinden paylaşım kültürüne uzanan gündelik yaşam pratikleri.</p>
+                    </div>
+                    <a href="makale-sablonu.html">Yazıyı Oku →</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Zamanın Tanığı - Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('show');
+        }
+
+        function toggleDropdown(event, linkEl) {
+            if (window.innerWidth <= 960) {
+                event.preventDefault();
+                linkEl.parentElement.classList.toggle('open');
+            }
+        }
+    </script>
+</body>
+</html>
